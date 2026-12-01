@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e382e">
-<meta name="description" content="생명의빛교회 위임·임직·은퇴 감사예식에 초대합니다.">
-<title>생명의빛교회 | 위임·임직·은퇴 감사예식</title>
+<meta name="description" content="생명의빛교회 은퇴·위임·임직 감사예식에 초대합니다.">
+<title>생명의빛교회 | 은퇴·위임·임직 감사예식</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
   <div class="poster">
     <div class="mini">A SPECIAL DAY OF GRACE</div>
     <div class="cross">✝</div>
-    <h3>위임 · 임직 · 은퇴<br>감사예식</h3>
+    <h3>은퇴 · 위임 · 임직<br>감사예식</h3>
     <p>은혜로 세우시고 사랑으로 이어가는 날</p>
     <div class="goldline"></div>
     <p>2026년 12월 27일 주일 오후 3시</p>
@@ -390,19 +390,24 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 </main>
 
 <script>
-const CONFIG={eventISO:"2026-12-27T15:00:00+09:00"};
-const target=new Date(CONFIG.eventISO).getTime();
-function tick(){
-  let left=Math.max(0,target-Date.now());
-  const vals={
-    days:Math.floor(left/86400000),
-    hours:Math.floor(left/3600000)%24,
-    mins:Math.floor(left/60000)%60,
-    secs:Math.floor(left/1000)%60
-  };
-  for(const [id,v] of Object.entries(vals)){
-    document.getElementById(id).textContent=String(v).padStart(2,"0");
+(function(){
+  var target = Date.UTC(2026, 11, 27, 6, 0, 0); // 2026-12-27 15:00:00 KST (UTC+9)
+  function tick(){
+    var dEl = document.getElementById("days");
+    var hEl = document.getElementById("hours");
+    var mEl = document.getElementById("mins");
+    var sEl = document.getElementById("secs");
+    if(!dEl || !hEl || !mEl || !sEl) return;
+    var left = Math.max(0, target - Date.now());
+    dEl.textContent = String(Math.floor(left / 86400000)).padStart(2, "0");
+    hEl.textContent = String(Math.floor(left / 3600000) % 24).padStart(2, "0");
+    mEl.textContent = String(Math.floor(left / 60000) % 60).padStart(2, "0");
+    sEl.textContent = String(Math.floor(left / 1000) % 60).padStart(2, "0");
   }
-}
-tick();
-setInterval(tick,1000);
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", tick);
+  } else {
+    tick();
+  }
+  setInterval(tick, 1000);
+})();
