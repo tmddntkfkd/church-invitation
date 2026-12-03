@@ -8,7 +8,7 @@
 <title>생명의빛교회 | 은퇴·위임·임직 감사예식</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --forest:#1e382e;
@@ -20,12 +20,17 @@
   --line:#e8e1d3;
   --font-serif:"Gowun Batang", "Noto Serif KR", serif;
   --font-sans:"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --scale:1;
+}
+body.large-text{
+  --scale:1.16;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-serif);line-height:1.85}
-.page{max-width:780px;margin:auto;background:#fff;box-shadow:0 0 55px #14271b12}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-serif);line-height:1.85;transition:font-size .2s ease}
+.page{max-width:780px;margin:auto;background:#fff;box-shadow:0 0 55px #14271b12;position:relative}
 
+/* 히어로 영역 */
 .hero{min-height:790px;height:94svh;max-height:980px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:65px 25px;background:linear-gradient(180deg,rgba(15,35,27,.73),rgba(15,35,27,.83)),url('https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1800&q=88') center/cover}
 .hero:before{content:"";position:absolute;inset:20px;border:1px solid #c5ad78;pointer-events:none}
 .hero:after{content:"";position:absolute;inset:27px;border:1px solid #c5ad7844;pointer-events:none}
@@ -33,108 +38,146 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--font-se
 .eyebrow{font-family:var(--font-sans);font-size:11px;letter-spacing:.32em;color:#e2d2a9}
 .cross{font-size:35px;color:#d3bd87;margin:28px 0 22px}
 .hero h1{font-size:clamp(30px,7vw,52px);line-height:1.45;font-weight:400;letter-spacing:.03em;margin:0}
-.hero .event{margin-top:22px;color:#f1e8d5;font-size:clamp(14px,3vw,16px);letter-spacing:.06em;word-break:keep-all}
-.hero .date{margin-top:42px;color:#e7d8b7;font-family:var(--font-sans);font-size:14px;letter-spacing:.12em}
+.hero .event{margin-top:22px;color:#f1e8d5;font-size:calc(clamp(14px,3vw,16px) * var(--scale));letter-spacing:.06em;word-break:keep-all}
+.hero .date{margin-top:42px;color:#e7d8b7;font-family:var(--font-sans);font-size:calc(14px * var(--scale));letter-spacing:.12em}
 .scroll{margin-top:50px;color:#d8d0bf;font-family:var(--font-sans);font-size:10px;letter-spacing:.25em}
 
-nav{position:sticky;top:0;z-index:10;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;justify-content:center;overflow:auto;backdrop-filter:blur(12px)}
-nav a{padding:13px 15px;text-decoration:none;white-space:nowrap;color:#566258;font-family:var(--font-sans);font-size:13px;font-weight:500}
+/* 상단 스티키 내비게이션 + 금색 스크롤 진행바 */
+.nav-wrap{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{display:flex;align-items:center;justify-content:center;overflow-x:auto;padding:0 8px}
+nav a{padding:13px 13px;text-decoration:none;white-space:nowrap;color:#566258;font-family:var(--font-sans);font-size:13px;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--forest)}
+.font-toggle{margin-left:6px;padding:6px 11px;border:1px solid var(--gold);background:#fcfaf4;color:var(--forest);font-family:var(--font-sans);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .2s}
+.font-toggle.active{background:var(--forest);color:#fff;border-color:var(--forest)}
+.scroll-progress{height:2.5px;width:0%;background:linear-gradient(90deg,#9c7f47,var(--gold),#d8c08a);transition:width .08s linear}
 
 .section{padding:78px 28px;text-align:center}
 .kicker{font-family:var(--font-sans);font-size:10px;letter-spacing:.28em;color:var(--gold);font-weight:600}
-h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
+h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margin:11px 0 24px}
 .rule{width:42px;height:1px;background:var(--gold);margin:25px auto}
-.copy{max-width:540px;margin:auto;color:#5e685f;font-size:15.5px;word-break:keep-all}
-.signature{margin-top:28px;color:var(--forest);font-size:15px;font-weight:700}
-
-/* 카운트다운 */
-.countdown-band{background:#f3efe4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 24px}
-.countdown-inner{max-width:660px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.countdown-meta{text-align:left;min-width:170px}
-.countdown-meta .kicker{letter-spacing:.22em}
-.countdown-meta .target-text{margin-top:6px;font-size:16px;color:var(--forest);font-weight:700}
-.countdown-meta .target-sub{font-family:var(--font-sans);font-size:12px;color:var(--muted);margin-top:2px}
-.ring-timer{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
-.ring-unit{width:76px;height:76px;border-radius:50%;background:#fff;border:1.5px solid #d4be8e;box-shadow:0 4px 14px rgba(30,56,46,.05);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring-unit strong{font-family:var(--font-sans);font-size:22px;font-weight:600;line-height:1.1;color:var(--forest)}
-.ring-unit span{font-family:var(--font-sans);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--gold);margin-top:3px}
-
-/* 예식 및 위치 안내 */
-.info{background:var(--ivory)}
-.details{max-width:550px;margin:30px auto 0;text-align:left;font-family:var(--font-sans)}
-.detail{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
-.detail b{font-size:13px;color:var(--gold);font-weight:600}
-.detail span{font-size:14.5px;word-break:keep-all;color:var(--ink)}
-
-.map-box{max-width:550px;margin:28px auto 0;border:1px solid var(--line);background:#fff;padding:12px}
-.map-frame{position:relative;width:100%;height:290px;background:#f2efe9;overflow:hidden}
-.map-frame iframe{width:100%;height:100%;border:0;display:block}
-.map-caption{font-family:var(--font-sans);font-size:12.5px;color:var(--muted);margin-top:10px;text-align:left;line-height:1.5}
-.map-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px;font-family:var(--font-sans)}
-.map-buttons a{border:1px solid var(--gold);padding:10px 20px;color:var(--forest);background:#fff;text-decoration:none;font-size:13px;font-weight:500;transition:background .2s}
-.map-buttons a.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
-
-/* 주차장 안내 카드 (사진 1장 + 설명) */
-.parking-box{max-width:550px;margin:26px auto 0;border:1px solid var(--line);background:#fff;padding:16px;text-align:left}
-.parking-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-family:var(--font-sans)}
-.parking-head strong{font-size:14.5px;color:var(--forest);font-weight:600}
-.parking-badge{font-size:11px;font-weight:600;color:var(--forest);background:#f3efe4;border:1px solid #d9c9a3;padding:3px 9px}
-.parking-photo{width:100%;aspect-ratio:16/9;background:#f3efe6;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.parking-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.parking-placeholder{font-family:var(--font-sans);font-size:12.5px;color:#9b9384;text-align:center;line-height:1.6;padding:20px}
-.parking-desc{font-family:var(--font-sans);font-size:14px;color:var(--ink);line-height:1.65;margin:13px 0 0;word-break:keep-all}
-.parking-desc span{color:var(--muted);font-size:13px}
-
-/* 섬기는 이들 */
-.people-intro{max-width:500px;margin:auto;color:var(--muted);font-size:14.5px;word-break:keep-all}
-.people{max-width:600px;margin:34px auto 0;display:flex;flex-direction:column;gap:22px}
-.group{border:1px solid var(--line);padding:26px 16px;background:#fff}
-.group h3{margin:0 0 18px;color:var(--gold);font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.1em}
-.profiles{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 18px}
-.person{width:96px;display:flex;flex-direction:column;align-items:center}
-.avatar{width:78px;height:78px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#f3efe6;display:flex;align-items:center;justify-content:center;margin-bottom:9px;position:relative}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar .placeholder{font-family:var(--font-sans);font-size:11px;color:#a39b8b;text-align:center;line-height:1.3}
-.person .name{font-size:15px;color:var(--forest);font-weight:700;letter-spacing:.03em}
+.copy{max-width:540px;margin:auto;color:#5e685f;font-size:calc(15.5px * var(--scale));word-break:keep-all}
+.signature{margin-top:28px;color:var(--forest);font-size:calc(15px * var(--scale));font-weight:700}
 
 /* 초대장 포스터 */
 .poster-wrap{background:#f4f0e6;padding:52px 30px}
 .poster{max-width:490px;margin:auto;padding:40px 22px;background:var(--forest);color:#fff;outline:1px solid var(--gold);outline-offset:6px;text-align:center;border:1px solid #b79b63}
 .poster .mini{font-family:var(--font-sans);font-size:10px;letter-spacing:.24em;color:#dfd0aa}
-.poster h3{font-weight:400;font-size:27px;line-height:1.55;margin:22px 0 10px}
-.poster p{font-size:14px;color:#e5ddcb;margin:8px 0}
+.poster h3{font-weight:400;font-size:calc(27px * var(--scale));line-height:1.55;margin:22px 0 10px}
+.poster p{font-size:calc(14px * var(--scale));color:#e5ddcb;margin:8px 0}
 .poster .goldline{width:38px;height:1px;background:var(--gold);margin:22px auto}
 
-/* 함께 드리는 기도 (방명록 대체) */
+/* D-day + 12월 달력 통합 프레임 */
+.schedule-frame-wrap{background:#f7f4ec;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:54px 24px}
+.schedule-frame{max-width:650px;margin:auto;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(30,56,46,.04);position:relative;display:grid;grid-template-columns:1fr 1.05fr;overflow:hidden}
+.schedule-frame:before{content:"";position:absolute;inset:6px;border:1px solid #e3d5b7;pointer-events:none}
+
+.dday-pane{padding:36px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-right:1px solid var(--line);background:#fcfbf7}
+.dday-badge{display:inline-block;padding:5px 14px;background:var(--forest);color:#f3e7c9;font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.08em;margin-top:10px}
+.dday-date-title{margin-top:14px;font-size:calc(17px * var(--scale));font-weight:700;color:var(--forest)}
+.dday-date-sub{font-family:var(--font-sans);font-size:calc(12.5px * var(--scale));color:var(--muted);margin-top:2px}
+.ring-timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:265px;margin-top:22px}
+.ring-unit{aspect-ratio:1/1;border-radius:50%;background:#fff;border:1.5px solid #d4be8e;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-unit strong{font-family:var(--font-sans);font-size:16px;font-weight:700;line-height:1.1;color:var(--forest)}
+.ring-unit span{font-family:var(--font-sans);font-size:8px;font-weight:600;letter-spacing:.1em;color:var(--gold);margin-top:2px}
+
+.cal-pane{padding:30px 26px;font-family:var(--font-sans);display:flex;flex-direction:column;justify-content:center}
+.cal-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cal-header strong{font-family:var(--font-serif);font-size:18px;color:var(--forest)}
+.cal-header span{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.12em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow{font-size:11px;font-weight:600;color:var(--muted);padding-bottom:6px}
+.cal-dow:first-child{color:#b65a4f}
+.cal-dow:last-child{color:#4e6d8c}
+.cal-day{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink);border-radius:50%;position:relative}
+.cal-day.sun{color:#b65a4f}
+.cal-day.sat{color:#4e6d8c}
+.cal-day.empty{pointer-events:none}
+/* 오늘 날짜 위치 표시 */
+.cal-day.today{border:1.5px solid var(--gold);background:#fbf6ea;color:var(--forest);font-weight:700}
+.cal-day.today:after{content:"오늘";position:absolute;bottom:-9px;font-size:8px;line-height:1;color:var(--gold);font-weight:700;white-space:nowrap}
+/* D-day 27일 강조 색칠 */
+.cal-day.dday{background:var(--forest);color:#fff !important;font-weight:700;box-shadow:0 3px 10px rgba(30,56,46,.28);border:1.5px solid var(--gold)}
+.cal-day.dday:after{content:"예식";position:absolute;bottom:-9px;font-size:8px;line-height:1;color:var(--forest);font-weight:700;white-space:nowrap}
+.cal-legend{margin-top:18px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:flex-end;gap:14px;font-size:11px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.dot-today{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold);background:#fbf6ea;display:inline-block}
+.dot-dday{width:9px;height:9px;border-radius:50%;background:var(--forest);border:1px solid var(--gold);display:inline-block}
+
+/* 예식 및 위치 안내 */
+.info{background:var(--ivory)}
+.details{max-width:550px;margin:30px auto 0;text-align:left;font-family:var(--font-sans)}
+.detail{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.detail b{font-size:calc(13px * var(--scale));color:var(--gold);font-weight:600}
+.detail span{font-size:calc(14.5px * var(--scale));word-break:keep-all;color:var(--ink)}
+
+.map-box{max-width:550px;margin:28px auto 0;border:1px solid var(--line);background:#fff;padding:12px}
+.map-frame{position:relative;width:100%;height:290px;background:#f2efe9;overflow:hidden}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+.map-caption{font-family:var(--font-sans);font-size:calc(12.5px * var(--scale));color:var(--muted);margin-top:10px;text-align:left;line-height:1.5}
+.map-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px;font-family:var(--font-sans)}
+.map-buttons a{border:1px solid var(--gold);padding:10px 20px;color:var(--forest);background:#fff;text-decoration:none;font-size:calc(13px * var(--scale));font-weight:500;transition:background .2s}
+.map-buttons a.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
+
+/* 주차장 안내 카드 */
+.parking-box{max-width:550px;margin:26px auto 0;border:1px solid var(--line);background:#fff;padding:16px;text-align:left}
+.parking-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-family:var(--font-sans)}
+.parking-head strong{font-size:calc(14.5px * var(--scale));color:var(--forest);font-weight:600}
+.parking-badge{font-size:11px;font-weight:600;color:var(--forest);background:#f3efe4;border:1px solid #d9c9a3;padding:3px 9px}
+.parking-photo{width:100%;aspect-ratio:16/9;background:#f3efe6;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.parking-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.parking-placeholder{font-family:var(--font-sans);font-size:12.5px;color:#9b9384;text-align:center;line-height:1.6;padding:20px}
+.parking-desc{font-family:var(--font-sans);font-size:calc(14px * var(--scale));color:var(--ink);line-height:1.65;margin:13px 0 0;word-break:keep-all}
+.parking-desc span{color:var(--muted);font-size:calc(13px * var(--scale))}
+
+/* 섬기는 이들 */
+.people-intro{max-width:500px;margin:auto;color:var(--muted);font-size:calc(14.5px * var(--scale));word-break:keep-all}
+.people{max-width:600px;margin:34px auto 0;display:flex;flex-direction:column;gap:22px}
+.group{border:1px solid var(--line);padding:26px 16px;background:#fff}
+.group h3{margin:0 0 18px;color:var(--gold);font-family:var(--font-sans);font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em}
+.profiles{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 18px}
+.person{width:96px;display:flex;flex-direction:column;align-items:center}
+.avatar{width:78px;height:78px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#f3efe6;display:flex;align-items:center;justify-content:center;margin-bottom:9px;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar .placeholder{font-family:var(--font-sans);font-size:11px;color:#a39b8b;text-align:center;line-height:1.3}
+.person .name{font-size:calc(15px * var(--scale));color:var(--forest);font-weight:700;letter-spacing:.03em}
+
+/* 함께 드리는 기도 */
 .prayer-section{background:var(--ivory)}
 .prayer-grid{max-width:600px;margin:32px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
 .prayer-card{background:#fff;border:1px solid var(--line);padding:26px 22px;position:relative}
 .prayer-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
 .prayer-tag{font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
-.prayer-card h3{font-size:18px;font-weight:700;color:var(--forest);margin:8px 0 12px}
-.prayer-card p{font-size:14.5px;color:#556057;line-height:1.8;margin:0;word-break:keep-all}
-.prayer-names{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--font-sans);font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.prayer-card h3{font-size:calc(18px * var(--scale));font-weight:700;color:var(--forest);margin:8px 0 12px}
+.prayer-card p{font-size:calc(14.5px * var(--scale));color:#556057;line-height:1.8;margin:0;word-break:keep-all}
+.prayer-names{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--font-sans);font-size:calc(12px * var(--scale));color:var(--muted);line-height:1.6;word-break:keep-all}
 
-.footer{background:#172b23;color:#e6dfd0;text-align:center;padding:40px 20px;font-family:var(--font-sans);font-size:12.5px}
-.footer strong{font-family:var(--font-serif);font-weight:400;color:#fff;display:block;font-size:19px;margin-bottom:8px}
+/* 푸터 */
+.footer{background:#172b23;color:#e6dfd0;text-align:center;padding:40px 20px;font-family:var(--font-sans);font-size:calc(12.5px * var(--scale))}
+.footer strong{font-family:var(--font-serif);font-weight:400;color:#fff;display:block;font-size:calc(19px * var(--scale));margin-bottom:8px}
 .footer .cross{font-size:22px;margin:0 0 12px;color:#d3bd87}
 
-@media(max-width:600px){
-  .countdown-inner{flex-direction:column;align-items:center;text-align:center}
-  .countdown-meta{text-align:center}
-  .ring-timer{justify-content:center;gap:10px}
-  .ring-unit{width:68px;height:68px}
-  .ring-unit strong{font-size:20px}
+/* 맨 위로 가기 플로팅 버튼 */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:30;width:44px;height:44px;border-radius:50%;background:var(--forest);color:#f3e7c9;border:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(20,39,27,.24);display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:18px;font-weight:600;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:#27473b}
+
+@media(max-width:640px){
+  .schedule-frame{grid-template-columns:1fr}
+  .dday-pane{border-right:0;border-bottom:1px solid var(--line);padding:32px 20px}
+  .cal-pane{padding:26px 20px}
   .prayer-grid{grid-template-columns:1fr}
 }
 @media(max-width:480px){
   .hero{min-height:720px}
   .section{padding:62px 21px}
-  nav a{padding:12px 10px;font-size:12px}
+  nav{justify-content:flex-start}
+  nav a{padding:12px 9px;font-size:12px}
+  .font-toggle{padding:5px 9px;font-size:11px;margin-right:6px}
   .profiles{gap:16px 12px}
   .person{width:84px}
   .avatar{width:68px;height:68px}
   .map-frame{height:240px}
+  .to-top{right:14px;bottom:18px;width:40px;height:40px;font-size:16px}
 }
 </style>
 </head>
@@ -146,13 +189,17 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 <div class="date">2026년 12월 27일 주일 오후 4시</div><div class="scroll">YOU ARE CORDIALLY INVITED　⌄</div>
 </div></header>
 
-<nav>
-  <a href="#invitation">초대의 글</a>
-  <a href="#poster">초대장</a>
-  <a href="#info">예식·주차 안내</a>
-  <a href="#people">섬기는 이들</a>
-  <a href="#prayer">기도 제목</a>
-</nav>
+<div class="nav-wrap">
+  <nav>
+    <a href="#invitation">초대의 글</a>
+    <a href="#poster">초대장</a>
+    <a href="#info">예식·주차</a>
+    <a href="#people">섬기는 이들</a>
+    <a href="#prayer">기도 제목</a>
+    <button type="button" class="font-toggle" id="fontToggle" aria-pressed="false">글자 크게</button>
+  </nav>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</div>
 
 <section class="section" id="invitation">
   <div class="kicker">INVITATION</div>
@@ -174,18 +221,32 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
   </div>
 </section>
 
-<div class="countdown-band">
-  <div class="countdown-inner">
-    <div class="countdown-meta">
+<!-- D-day + 12월 달력 통합 프레임 -->
+<div class="schedule-frame-wrap">
+  <div class="schedule-frame">
+    <div class="dday-pane">
       <div class="kicker">COUNTDOWN</div>
-      <div class="target-text">2026. 12. 27 (일) 오후 4시</div>
-      <div class="target-sub">예식 시작까지 남은 시간</div>
+      <div class="dday-badge" id="ddayBadge">D-DAY 계산중</div>
+      <div class="dday-date-title">2026년 12월 27일 주일</div>
+      <div class="dday-date-sub">오후 4시 · 생명의빛교회</div>
+      <div class="ring-timer">
+        <div class="ring-unit"><strong id="days">--</strong><span>DAYS</span></div>
+        <div class="ring-unit"><strong id="hours">--</strong><span>HOURS</span></div>
+        <div class="ring-unit"><strong id="mins">--</strong><span>MINS</span></div>
+        <div class="ring-unit"><strong id="secs">--</strong><span>SECS</span></div>
+      </div>
     </div>
-    <div class="ring-timer">
-      <div class="ring-unit"><strong id="days">--</strong><span>DAYS</span></div>
-      <div class="ring-unit"><strong id="hours">--</strong><span>HOURS</span></div>
-      <div class="ring-unit"><strong id="mins">--</strong><span>MINS</span></div>
-      <div class="ring-unit"><strong id="secs">--</strong><span>SECS</span></div>
+
+    <div class="cal-pane">
+      <div class="cal-header">
+        <strong>2026년 12월</strong>
+        <span>DECEMBER 2026</span>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot-today"></i>오늘</span>
+        <span><i class="dot-dday"></i>감사예식 (27일)</span>
+      </div>
     </div>
   </div>
 </div>
@@ -443,27 +504,124 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 </footer>
 </main>
 
+<button type="button" class="to-top" id="toTopBtn" aria-label="맨 위로 이동">↑</button>
+
 <script>
 (function(){
-  var target = Date.UTC(2026, 11, 27, 7, 0, 0);
-  function tick(){
+  /* 1. 실시간 카운트다운 및 D-day 뱃지 */
+  var target = Date.UTC(2026, 11, 27, 7, 0, 0); // 2026-12-27 16:00 KST
+  function updateCountdown(){
     var dEl = document.getElementById("days");
     var hEl = document.getElementById("hours");
     var mEl = document.getElementById("mins");
     var sEl = document.getElementById("secs");
+    var badge = document.getElementById("ddayBadge");
     if(!dEl || !hEl || !mEl || !sEl) return;
-    var left = Math.max(0, target - Date.now());
+
+    var now = new Date();
+    var left = Math.max(0, target - now.getTime());
     dEl.textContent = String(Math.floor(left / 86400000)).padStart(2, "0");
     hEl.textContent = String(Math.floor(left / 3600000) % 24).padStart(2, "0");
     mEl.textContent = String(Math.floor(left / 60000) % 60).padStart(2, "0");
     sEl.textContent = String(Math.floor(left / 1000) % 60).padStart(2, "0");
+
+    if(badge){
+      var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var eventStart = new Date(2026, 11, 27);
+      var diffDays = Math.round((eventStart - todayStart) / 86400000);
+      if(diffDays > 0){
+        badge.textContent = "D-" + diffDays;
+      } else if(diffDays === 0){
+        badge.textContent = "D-DAY · 오늘입니다";
+      } else {
+        badge.textContent = "감사예식 완료";
+      }
+    }
   }
+
+  /* 2. 2026년 12월 달력 렌더링 (오늘 날짜 + D-day 27일 강조) */
+  function buildDecemberCalendar(){
+    var grid = document.getElementById("calendarGrid");
+    if(!grid) return;
+    var dows = ["일","월","화","수","목","금","토"];
+    var html = "";
+    for(var i = 0; i < 7; i++){
+      html += '<div class="cal-dow">' + dows[i] + '</div>';
+    }
+    // 2026년 12월 1일은 화요일(요일 인덱스 2), 총 31일
+    var firstDay = new Date(2026, 11, 1).getDay();
+    var totalDays = 31;
+    var now = new Date();
+    var isDec2026 = (now.getFullYear() === 2026 && now.getMonth() === 11);
+    var todayDate = isDec2026 ? now.getDate() : -1;
+
+    for(var e = 0; e < firstDay; e++){
+      html += '<div class="cal-day empty"></div>';
+    }
+    for(var d = 1; d <= totalDays; d++){
+      var dow = (firstDay + d - 1) % 7;
+      var cls = ["cal-day"];
+      if(dow === 0) cls.push("sun");
+      if(dow === 6) cls.push("sat");
+      if(d === todayDate && d !== 27) cls.push("today");
+      if(d === 27) cls.push("dday");
+      html += '<div class="' + cls.join(" ") + '">' + d + '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  /* 3. 상단 금색 스크롤 진행바 & 맨 위로 플로팅 버튼 */
+  function handleScroll(){
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var bar = document.getElementById("scrollProgress");
+    if(bar && docHeight > 0){
+      var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      bar.style.width = pct + "%";
+    }
+    var toTop = document.getElementById("toTopBtn");
+    if(toTop){
+      if(scrollTop > 380){
+        toTop.classList.add("show");
+      } else {
+        toTop.classList.remove("show");
+      }
+    }
+  }
+
+  /* 4. 글자 크게 보기 토글 & 맨 위로 클릭 */
+  function initControls(){
+    var toggleBtn = document.getElementById("fontToggle");
+    if(toggleBtn){
+      toggleBtn.addEventListener("click", function(){
+        var isLarge = document.body.classList.toggle("large-text");
+        toggleBtn.setAttribute("aria-pressed", String(isLarge));
+        toggleBtn.textContent = isLarge ? "기본 글자" : "글자 크게";
+        toggleBtn.classList.toggle("active", isLarge);
+      });
+    }
+    var toTopBtn = document.getElementById("toTopBtn");
+    if(toTopBtn){
+      toTopBtn.addEventListener("click", function(){
+        window.scrollTo({top: 0, behavior: "smooth"});
+      });
+    }
+  }
+
+  function init(){
+    buildDecemberCalendar();
+    updateCountdown();
+    initControls();
+    handleScroll();
+    setInterval(updateCountdown, 1000);
+    window.addEventListener("scroll", handleScroll, {passive: true});
+  }
+
   if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", tick);
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    tick();
+    init();
   }
-  setInterval(tick, 1000);
 })();
 </script>
 </body></html>
