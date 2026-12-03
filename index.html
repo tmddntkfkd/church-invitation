@@ -47,17 +47,17 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .copy{max-width:540px;margin:auto;color:#5e685f;font-size:15.5px;word-break:keep-all}
 .signature{margin-top:28px;color:var(--forest);font-size:15px;font-weight:700}
 
-/* 정돈된 카운트다운 카드 */
-.countdown-wrap{background:var(--ivory);padding:24px 28px 68px}
-.countdown{max-width:550px;margin:auto;background:#fff;border:1px solid var(--line);padding:32px 22px;text-align:center;position:relative}
-.countdown:before{content:"";position:absolute;inset:6px;border:1px solid #d8c7a3;pointer-events:none}
-.countdown .kicker{color:var(--gold);letter-spacing:.24em}
-.countdown .sub{font-family:var(--font-sans);font-size:12.5px;color:var(--muted);margin-top:6px}
-.timer{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;margin-top:22px;position:relative;z-index:1}
-.timer > div{position:relative;padding:4px 6px}
-.timer > div:not(:last-child):after{content:"";position:absolute;right:0;top:14%;height:72%;width:1px;background:var(--line)}
-.timer strong{display:block;font-family:var(--font-serif);font-weight:400;font-size:clamp(26px,5.5vw,36px);line-height:1.25;color:var(--forest)}
-.timer span{display:block;margin-top:5px;font-family:var(--font-sans);font-size:10px;font-weight:500;letter-spacing:.18em;color:var(--gold)}
+/* 새로운 구조의 카운트다운: 좌측 일정 요약 + 우측 둥근 링 뱃지 */
+.countdown-band{background:#f3efe4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 24px}
+.countdown-inner{max-width:660px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.countdown-meta{text-align:left;min-width:170px}
+.countdown-meta .kicker{letter-spacing:.22em}
+.countdown-meta .target-text{margin-top:6px;font-size:16px;color:var(--forest);font-weight:700}
+.countdown-meta .target-sub{font-family:var(--font-sans);font-size:12px;color:var(--muted);margin-top:2px}
+.ring-timer{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
+.ring-unit{width:76px;height:76px;border-radius:50%;background:#fff;border:1.5px solid #d4be8e;box-shadow:0 4px 14px rgba(30,56,46,.05);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-unit strong{font-family:var(--font-sans);font-size:22px;font-weight:600;line-height:1.1;color:var(--forest)}
+.ring-unit span{font-family:var(--font-sans);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--gold);margin-top:3px}
 
 .info{background:var(--ivory)}
 .details{max-width:550px;margin:30px auto 0;text-align:left;font-family:var(--font-sans)}
@@ -104,11 +104,16 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .footer strong{font-family:var(--font-serif);font-weight:400;color:#fff;display:block;font-size:19px;margin-bottom:8px}
 .footer .cross{font-size:22px;margin:0 0 12px;color:#d3bd87}
 
+@media(max-width:600px){
+  .countdown-inner{flex-direction:column;align-items:center;text-align:center}
+  .countdown-meta{text-align:center}
+  .ring-timer{justify-content:center;gap:10px}
+  .ring-unit{width:68px;height:68px}
+  .ring-unit strong{font-size:20px}
+}
 @media(max-width:480px){
   .hero{min-height:720px}
   .section{padding:62px 21px}
-  .countdown-wrap{padding:18px 21px 56px}
-  .countdown{padding:26px 12px}
   nav a{padding:12px 10px;font-size:12px}
   .profiles{gap:16px 12px}
   .person{width:84px}
@@ -121,7 +126,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 <header class="hero" id="top"><div class="hero-inner">
 <div class="eyebrow">GRACE · THANKSGIVING · NEW BEGINNING</div><div class="cross">✝</div>
 <h1>은혜로 세우시고<br>사랑으로 이어가다</h1>
-<div class="event">목사 은퇴 · 목사 위임 · 장로 은퇴 · 안수집사 은퇴 · 권사 은퇴<br>장로 · 안수집사 · 권사 임직 감사예식</div>
+<div class="event">목사 은퇴 · 목사 위임 · 장로 은퇴 · 권사 은퇴<br>장로 · 안수집사 · 권사 임직 감사예식</div>
 <div class="date">2026년 12월 27일 주일 오후 4시</div><div class="scroll">YOU ARE CORDIALLY INVITED ⌄</div>
 </div></header>
 
@@ -153,15 +158,18 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
   </div>
 </section>
 
-<div class="countdown-wrap">
-  <div class="countdown">
-    <div class="kicker">COUNTDOWN TO THE CELEBRATION</div>
-    <div class="sub">2026년 12월 27일 주일 오후 4시까지</div>
-    <div class="timer">
-      <div><strong id="days">--</strong><span>DAYS</span></div>
-      <div><strong id="hours">--</strong><span>HOURS</span></div>
-      <div><strong id="mins">--</strong><span>MINUTES</span></div>
-      <div><strong id="secs">--</strong><span>SECONDS</span></div>
+<div class="countdown-band">
+  <div class="countdown-inner">
+    <div class="countdown-meta">
+      <div class="kicker">COUNTDOWN</div>
+      <div class="target-text">2026. 12. 27 (일) 오후 4시</div>
+      <div class="target-sub">예식 시작까지 남은 시간</div>
+    </div>
+    <div class="ring-timer">
+      <div class="ring-unit"><strong id="days">--</strong><span>DAYS</span></div>
+      <div class="ring-unit"><strong id="hours">--</strong><span>HOURS</span></div>
+      <div class="ring-unit"><strong id="mins">--</strong><span>MINS</span></div>
+      <div class="ring-unit"><strong id="secs">--</strong><span>SECS</span></div>
     </div>
   </div>
 </div>
@@ -237,19 +245,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">박수동</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="group">
-      <h3>안수집사 은퇴</h3>
-      <div class="profiles">
-        <div class="person">
-          <div class="avatar">
-            <img src="images/서정기.jpg" alt="서정기 안수집사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-            <span class="placeholder" style="display:none;">사진<br>준비중</span>
-          </div>
-          <span class="name">서정기</span>
         </div>
       </div>
     </div>
