@@ -47,11 +47,17 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .copy{max-width:540px;margin:auto;color:#5e685f;font-size:15.5px;word-break:keep-all}
 .signature{margin-top:28px;color:var(--forest);font-size:15px;font-weight:700}
 
-.countdown{background:var(--forest);color:white;padding:35px 18px;text-align:center}
-.countdown .kicker{color:#d9c69a}
-.timer{display:flex;justify-content:center;gap:clamp(15px,5vw,35px);margin-top:15px}
-.timer strong{display:block;font-family:var(--font-sans);font-size:clamp(27px,6vw,38px);font-weight:600;color:#fff}
-.timer span{font-family:var(--font-sans);font-size:9px;letter-spacing:.16em;color:#d7d8cf}
+/* 정돈된 카운트다운 카드 */
+.countdown-wrap{background:var(--ivory);padding:24px 28px 68px}
+.countdown{max-width:550px;margin:auto;background:#fff;border:1px solid var(--line);padding:32px 22px;text-align:center;position:relative}
+.countdown:before{content:"";position:absolute;inset:6px;border:1px solid #d8c7a3;pointer-events:none}
+.countdown .kicker{color:var(--gold);letter-spacing:.24em}
+.countdown .sub{font-family:var(--font-sans);font-size:12.5px;color:var(--muted);margin-top:6px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;margin-top:22px;position:relative;z-index:1}
+.timer > div{position:relative;padding:4px 6px}
+.timer > div:not(:last-child):after{content:"";position:absolute;right:0;top:14%;height:72%;width:1px;background:var(--line)}
+.timer strong{display:block;font-family:var(--font-serif);font-weight:400;font-size:clamp(26px,5.5vw,36px);line-height:1.25;color:var(--forest)}
+.timer span{display:block;margin-top:5px;font-family:var(--font-sans);font-size:10px;font-weight:500;letter-spacing:.18em;color:var(--gold)}
 
 .info{background:var(--ivory)}
 .details{max-width:550px;margin:30px auto 0;text-align:left;font-family:var(--font-sans)}
@@ -59,7 +65,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .detail b{font-size:13px;color:var(--gold);font-weight:600}
 .detail span{font-size:14.5px;word-break:keep-all;color:var(--ink)}
 
-/* 약도 영역 */
 .map-box{max-width:550px;margin:28px auto 0;border:1px solid var(--line);background:#fff;padding:12px}
 .map-frame{position:relative;width:100%;height:300px;background:#f2efe9;overflow:hidden}
 .map-frame iframe{width:100%;height:100%;border:0;display:block}
@@ -68,8 +73,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .map-buttons a{border:1px solid var(--gold);padding:10px 20px;color:var(--forest);background:#fff;text-decoration:none;font-size:13px;font-weight:500;transition:background .2s}
 .map-buttons a.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
 
-/* 임직자 프로필 카드 영역 */
-.people-intro{max-width:500px;margin:auto;color:var(--muted);font-size:14.5px}
+.people-intro{max-width:500px;margin:auto;color:var(--muted);font-size:14.5px;word-break:keep-all}
 .people{max-width:600px;margin:34px auto 0;display:flex;flex-direction:column;gap:22px}
 .group{border:1px solid var(--line);padding:26px 16px;background:#fff}
 .group h3{margin:0 0 18px;color:var(--gold);font-family:var(--font-sans);font-size:13px;font-weight:600;letter-spacing:.1em}
@@ -79,7 +83,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar .placeholder{font-family:var(--font-sans);font-size:11px;color:#a39b8b;text-align:center;line-height:1.3}
 .person .name{font-size:15px;color:var(--forest);font-weight:700;letter-spacing:.03em}
-.person .role{font-family:var(--font-sans);font-size:11px;color:var(--muted);margin-top:2px}
 
 .poster-wrap{background:#f4f0e6;padding:52px 30px}
 .poster{max-width:490px;margin:auto;padding:40px 22px;background:var(--forest);color:#fff;outline:1px solid var(--gold);outline-offset:6px;text-align:center;border:1px solid #b79b63}
@@ -104,11 +107,12 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 @media(max-width:480px){
   .hero{min-height:720px}
   .section{padding:62px 21px}
+  .countdown-wrap{padding:18px 21px 56px}
+  .countdown{padding:26px 12px}
   nav a{padding:12px 10px;font-size:12px}
   .profiles{gap:16px 12px}
   .person{width:84px}
   .avatar{width:68px;height:68px}
-  .timer{gap:13px}
   .map-frame{height:240px}
 }
 </style>
@@ -117,8 +121,8 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 <header class="hero" id="top"><div class="hero-inner">
 <div class="eyebrow">GRACE · THANKSGIVING · NEW BEGINNING</div><div class="cross">✝</div>
 <h1>은혜로 세우시고<br>사랑으로 이어가다</h1>
-<div class="event">목사 은퇴 · 목사 위임 · 장로 은퇴<br>장로 · 안수집사 · 권사 임직 감사예식</div>
-<div class="date">2026년 12월 27일 주일 오후 3시</div><div class="scroll">YOU ARE CORDIALLY INVITED　⌄</div>
+<div class="event">목사 은퇴 · 목사 위임 · 장로 은퇴 · 안수집사 은퇴 · 권사 은퇴<br>장로 · 안수집사 · 권사 임직 감사예식</div>
+<div class="date">2026년 12월 27일 주일 오후 4시</div><div class="scroll">YOU ARE CORDIALLY INVITED ⌄</div>
 </div></header>
 
 <nav>
@@ -133,7 +137,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
   <div class="kicker">INVITATION</div>
   <h2>감사와 기쁨의 자리에 초대합니다</h2>
   <div class="rule"></div>
-  <p class="copy">하나님께서 베푸신 은혜를 기억하며, 교회를 위해 걸어온 지난 시간을 감사하고 새로운 섬김의 시작을 함께 축복하는 자리를 마련했습니다.<br><br>은퇴하시는 목사님과 장로님께 감사의 마음을 전하고, 새롭게 위임받고 임직하는 이들이 주님의 마음으로 교회를 섬기도록 함께 기도해 주십시오.<br><br>귀한 걸음으로 함께하시어 이 기쁨의 자리를 더욱 빛내 주시면 감사하겠습니다.</p>
+  <p class="copy">하나님께서 베푸신 은혜를 기억하며, 교회를 위해 묵묵히 걸어온 지난 시간을 감사하고 새로운 섬김의 시작을 함께 축복하는 자리를 마련했습니다.<br><br>오랜 세월 헌신하신 은퇴자분들께 깊은 감사의 마음을 전하고, 새롭게 위임받고 임직하는 이들이 주님의 마음으로 교회를 섬기도록 함께 기도해 주십시오.<br><br>귀한 걸음으로 함께하시어 이 감사와 기쁨의 자리를 더욱 빛내 주시면 감사하겠습니다.</p>
   <div class="signature">생명의빛교회 드림</div>
 </section>
 
@@ -144,18 +148,21 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
     <h3>은퇴 · 위임 · 임직<br>감사예식</h3>
     <p>은혜로 세우시고 사랑으로 이어가는 날</p>
     <div class="goldline"></div>
-    <p>2026년 12월 27일 주일 오후 3시</p>
+    <p>2026년 12월 27일 주일 오후 4시</p>
     <p>생명의빛교회 (대구 달성군 다사읍 대실역남로 8)</p>
   </div>
 </section>
 
-<div class="countdown">
-  <div class="kicker">COUNTDOWN TO THE CELEBRATION</div>
-  <div class="timer">
-    <div><strong id="days">--</strong><span>DAYS</span></div>
-    <div><strong id="hours">--</strong><span>HOURS</span></div>
-    <div><strong id="mins">--</strong><span>MINUTES</span></div>
-    <div><strong id="secs">--</strong><span>SECONDS</span></div>
+<div class="countdown-wrap">
+  <div class="countdown">
+    <div class="kicker">COUNTDOWN TO THE CELEBRATION</div>
+    <div class="sub">2026년 12월 27일 주일 오후 4시까지</div>
+    <div class="timer">
+      <div><strong id="days">--</strong><span>DAYS</span></div>
+      <div><strong id="hours">--</strong><span>HOURS</span></div>
+      <div><strong id="mins">--</strong><span>MINUTES</span></div>
+      <div><strong id="secs">--</strong><span>SECONDS</span></div>
+    </div>
   </div>
 </div>
 
@@ -163,25 +170,20 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
   <div class="kicker">CEREMONY INFORMATION</div>
   <h2>예식 안내</h2>
   <div class="details">
-    <div class="detail"><b>일시</b><span>2026년 12월 27일 주일 오후 3시</span></div>
+    <div class="detail"><b>일시</b><span>2026년 12월 27일 주일 오후 4시</span></div>
     <div class="detail"><b>장소</b><span>생명의빛교회</span></div>
     <div class="detail"><b>주소</b><span>대구광역시 달성군 다사읍 대실역남로 8</span></div>
     <div class="detail"><b>안내</b><span>원활한 예식 진행을 위해 시작 10분 전까지 입장해 주시면 감사하겠습니다.</span></div>
   </div>
 
-  <!-- 약도 바로 보기 영역 -->
   <div class="map-box">
     <div class="map-frame">
-      <!-- 기본 지도: 구글 지도 임베드 (별도 API 키 없이 바로 표시) / 네이버 지도 약도 이미지(map.png)를 넣으려면 아래 주석 참고 -->
       <iframe
         title="생명의빛교회 위치 안내"
         src="https://maps.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9C%208&t=&z=16&ie=UTF8&iwloc=&output=embed"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade">
       </iframe>
-      <!-- 네이버 지도 약도 이미지(예: naver-map.png)를 GitHub에 올린 경우 위 iframe 대신 아래 img 태그를 쓰시면 됩니다.
-      <img src="images/naver-map.png" alt="생명의빛교회 네이버 지도 약도" style="width:100%;height:100%;object-fit:cover;">
-      -->
     </div>
     <div class="map-caption">
       📍 대구광역시 달성군 다사읍 대실역남로 8 (생명의빛교회)
@@ -197,10 +199,9 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 <section class="section" id="people">
   <div class="kicker">WITH GRATITUDE & PRAYER</div>
   <h2>감사와 섬김의 사람들</h2>
-  <p class="people-intro">지나온 섬김에 감사드리며, 새로운 사명을 맡은 분들을 축복합니다.</p>
+  <p class="people-intro">오랜 시간 교회를 세워 오신 은퇴자분들께 깊이 감사드리며, 새로운 사명을 맡은 분들을 축복합니다.</p>
 
   <div class="people">
-    <!-- 목사 은퇴 -->
     <div class="group">
       <h3>목사 은퇴</h3>
       <div class="profiles">
@@ -214,7 +215,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
       </div>
     </div>
 
-    <!-- 목사 위임 -->
     <div class="group">
       <h3>목사 위임</h3>
       <div class="profiles">
@@ -228,7 +228,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
       </div>
     </div>
 
-    <!-- 장로 은퇴 -->
     <div class="group">
       <h3>장로 은퇴</h3>
       <div class="profiles">
@@ -242,7 +241,32 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
       </div>
     </div>
 
-    <!-- 장로 임직 -->
+    <div class="group">
+      <h3>안수집사 은퇴</h3>
+      <div class="profiles">
+        <div class="person">
+          <div class="avatar">
+            <img src="images/서정기.jpg" alt="서정기 안수집사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="placeholder" style="display:none;">사진<br>준비중</span>
+          </div>
+          <span class="name">서정기</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>권사 은퇴</h3>
+      <div class="profiles">
+        <div class="person">
+          <div class="avatar">
+            <img src="images/손정희.jpg" alt="손정희 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="placeholder" style="display:none;">사진<br>준비중</span>
+          </div>
+          <span class="name">손정희</span>
+        </div>
+      </div>
+    </div>
+
     <div class="group">
       <h3>장로 임직</h3>
       <div class="profiles">
@@ -270,7 +294,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
       </div>
     </div>
 
-    <!-- 안수집사 임직 -->
     <div class="group">
       <h3>안수집사 임직</h3>
       <div class="profiles">
@@ -298,7 +321,6 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
       </div>
     </div>
 
-    <!-- 권사 임직 -->
     <div class="group">
       <h3>권사 임직</h3>
       <div class="profiles">
@@ -376,7 +398,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
     <p class="notice">메시지는 관리자 확인 후 공개됩니다. 전화번호 등 개인정보는 남기지 말아 주세요.</p>
   </div>
   <div class="messages" id="messages">
-    <p class="notice">축하 메시지 게시판은 Supabase 연결 후 사용할 수 있습니다.</p>
+    <p class="notice">축하 메시지 게시판은 연결 준비 중입니다.</p>
   </div>
 </section>
 
@@ -391,7 +413,7 @@ h2{font-weight:400;font-size:27px;color:var(--forest);margin:11px 0 24px}
 
 <script>
 (function(){
-  var target = Date.UTC(2026, 11, 27, 6, 0, 0); // 2026-12-27 15:00:00 KST (UTC+9)
+  var target = Date.UTC(2026, 11, 27, 7, 0, 0);
   function tick(){
     var dEl = document.getElementById("days");
     var hEl = document.getElementById("hours");
