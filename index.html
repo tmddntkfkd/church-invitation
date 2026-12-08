@@ -92,10 +92,8 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
 .cal-day.sun{color:#b65a4f}
 .cal-day.sat{color:#4e6d8c}
 .cal-day.empty{pointer-events:none}
-/* 오늘 날짜 위치 표시 */
 .cal-day.today{border:1.5px solid var(--gold);background:#fbf6ea;color:var(--forest);font-weight:700}
 .cal-day.today:after{content:"오늘";position:absolute;bottom:-9px;font-size:8px;line-height:1;color:var(--gold);font-weight:700;white-space:nowrap}
-/* D-day 27일 강조 색칠 */
 .cal-day.dday{background:var(--forest);color:#fff !important;font-weight:700;box-shadow:0 3px 10px rgba(30,56,46,.28);border:1.5px solid var(--gold)}
 .cal-day.dday:after{content:"예식";position:absolute;bottom:-9px;font-size:8px;line-height:1;color:var(--forest);font-weight:700;white-space:nowrap}
 .cal-legend{margin-top:18px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:flex-end;gap:14px;font-size:11px;color:var(--muted)}
@@ -129,27 +127,29 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
 .parking-desc{font-family:var(--font-sans);font-size:calc(14px * var(--scale));color:var(--ink);line-height:1.65;margin:13px 0 0;word-break:keep-all}
 .parking-desc span{color:var(--muted);font-size:calc(13px * var(--scale))}
 
-/* 섬기는 이들 */
+/* 섬기는 이들 (사진 및 이름 확대) */
 .people-intro{max-width:500px;margin:auto;color:var(--muted);font-size:calc(14.5px * var(--scale));word-break:keep-all}
-.people{max-width:600px;margin:34px auto 0;display:flex;flex-direction:column;gap:22px}
-.group{border:1px solid var(--line);padding:26px 16px;background:#fff}
-.group h3{margin:0 0 18px;color:var(--gold);font-family:var(--font-sans);font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em}
-.profiles{display:flex;justify-content:center;flex-wrap:wrap;gap:20px 18px}
-.person{width:96px;display:flex;flex-direction:column;align-items:center}
-.avatar{width:78px;height:78px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#f3efe6;display:flex;align-items:center;justify-content:center;margin-bottom:9px;position:relative}
+.people{max-width:640px;margin:34px auto 0;display:flex;flex-direction:column;gap:24px}
+.group{border:1px solid var(--line);padding:28px 18px;background:#fff}
+.group h3{margin:0 0 20px;color:var(--gold);font-family:var(--font-sans);font-size:calc(14px * var(--scale));font-weight:700;letter-spacing:.1em}
+.profiles{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 20px}
+.person{width:112px;display:flex;flex-direction:column;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:2px solid #d8c8a4;background:#f3efe6;display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative;box-shadow:0 4px 12px rgba(30,56,46,.06)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar .placeholder{font-family:var(--font-sans);font-size:11px;color:#a39b8b;text-align:center;line-height:1.3}
-.person .name{font-size:calc(15px * var(--scale));color:var(--forest);font-weight:700;letter-spacing:.03em}
+.avatar .placeholder{font-family:var(--font-sans);font-size:12px;color:#9a9282;text-align:center;line-height:1.35}
+.person .name{font-size:calc(17.5px * var(--scale));color:var(--forest);font-weight:700;letter-spacing:.04em;line-height:1.3}
+.person .role{margin-top:2px;font-family:var(--font-sans);font-size:calc(11.5px * var(--scale));color:var(--muted)}
 
 /* 함께 드리는 기도 */
 .prayer-section{background:var(--ivory)}
-.prayer-grid{max-width:600px;margin:32px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+.prayer-grid{max-width:620px;margin:32px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
 .prayer-card{background:#fff;border:1px solid var(--line);padding:26px 22px;position:relative}
 .prayer-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
 .prayer-tag{font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--gold)}
 .prayer-card h3{font-size:calc(18px * var(--scale));font-weight:700;color:var(--forest);margin:8px 0 12px}
 .prayer-card p{font-size:calc(14.5px * var(--scale));color:#556057;line-height:1.8;margin:0;word-break:keep-all}
-.prayer-names{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--font-sans);font-size:calc(12px * var(--scale));color:var(--muted);line-height:1.6;word-break:keep-all}
+.prayer-names{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--font-sans);font-size:calc(12.5px * var(--scale));color:var(--ink);line-height:1.75;word-break:keep-all}
+.prayer-names strong{color:var(--forest);font-weight:600}
 
 /* 푸터 */
 .footer{background:#172b23;color:#e6dfd0;text-align:center;padding:40px 20px;font-family:var(--font-sans);font-size:calc(12.5px * var(--scale))}
@@ -169,13 +169,14 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
 }
 @media(max-width:480px){
   .hero{min-height:720px}
-  .section{padding:62px 21px}
+  .section{padding:62px 20px}
   nav{justify-content:flex-start}
   nav a{padding:12px 9px;font-size:12px}
   .font-toggle{padding:5px 9px;font-size:11px;margin-right:6px}
-  .profiles{gap:16px 12px}
-  .person{width:84px}
-  .avatar{width:68px;height:68px}
+  .profiles{gap:20px 14px}
+  .person{width:98px}
+  .avatar{width:82px;height:82px}
+  .person .name{font-size:calc(16px * var(--scale))}
   .map-frame{height:240px}
   .to-top{right:14px;bottom:18px;width:40px;height:40px;font-size:16px}
 }
@@ -186,7 +187,7 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
 <div class="eyebrow">GRACE · THANKSGIVING · NEW BEGINNING</div><div class="cross">✝</div>
 <h1>은혜로 세우시고<br>사랑으로 이어가다</h1>
 <div class="event">목사 은퇴 · 목사 위임 · 장로 은퇴 · 권사 은퇴<br>장로 · 안수집사 · 권사 임직 감사예식</div>
-<div class="date">2026년 12월 27일 주일 오후 4시</div><div class="scroll">YOU ARE CORDIALLY INVITED　⌄</div>
+<div class="date">2026년 12월 27일 주일 오후 4시</div><div class="scroll">YOU ARE CORDIALLY INVITED ⌄</div>
 </div></header>
 
 <div class="nav-wrap">
@@ -265,7 +266,7 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
     <div class="map-frame">
       <iframe
         title="생명의빛교회 위치 안내"
-        src="https://maps.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9C%208&t=&z=16&ie=UTF8&iwloc=&output=embed"
+        src="https://maps.google.com/maps?q=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9%208&t=&z=16&ie=UTF8&iwloc=&output=embed"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade">
       </iframe>
@@ -276,8 +277,8 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
   </div>
 
   <div class="map-buttons">
-    <a class="primary" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9C%208" target="_blank" rel="noopener">네이버 지도 바로가기 →</a>
-    <a href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9C%208" target="_blank" rel="noopener">카카오맵 보기 →</a>
+    <a class="primary" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9%208" target="_blank" rel="noopener">네이버 지도 바로가기 →</a>
+    <a href="https://map.kakao.com/link/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8B%AC%EC%84%B1%EA%B5%B0%20%EB%8B%A4%EC%82%AC%EC%9D%8D%20%EB%8C%80%EC%8B%A4%EC%97%AD%EB%82%A8%EB%A1%9%208" target="_blank" rel="noopener">카카오맵 보기 →</a>
   </div>
 
   <div class="parking-box">
@@ -286,9 +287,9 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <span class="parking-badge">최대 4시간 이용</span>
     </div>
     <div class="parking-photo">
-      <img src="images/parking.jpg" alt="생명의빛교회 및 그린주차장 안내 이미지" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <img src="images/parking.jpg" data-base="images/parking" alt="생명의빛교회 및 그린주차장 안내 이미지" onerror="handleImgError(this);">
       <div class="parking-placeholder" style="display:none;">
-        주차 안내 이미지 준비중<br>(images/parking.jpg 업로드 시 표시됩니다)
+        주차 안내 이미지 준비중<br>(images/parking.jpg 또는 .png 업로드 시 표시됩니다)
       </div>
     </div>
     <p class="parking-desc">
@@ -308,10 +309,11 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/안영호.jpg" alt="안영호 목사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/안영호.jpg" data-base="images/안영호" alt="안영호 목사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">안영호</span>
+          <span class="role">목사 은퇴</span>
         </div>
       </div>
     </div>
@@ -321,10 +323,11 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/강승우.jpg" alt="강승우 목사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/강승우.jpg" data-base="images/강승우" alt="강승우 목사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">강승우</span>
+          <span class="role">목사 위임</span>
         </div>
       </div>
     </div>
@@ -334,10 +337,11 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/박수동.jpg" alt="박수동 장로" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/박수동.jpg" data-base="images/박수동" alt="박수동 장로" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">박수동</span>
+          <span class="role">장로 은퇴</span>
         </div>
       </div>
     </div>
@@ -347,10 +351,11 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/손정희.jpg" alt="손정희 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/손정희.jpg" data-base="images/손정희" alt="손정희 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">손정희</span>
+          <span class="role">권사 은퇴</span>
         </div>
       </div>
     </div>
@@ -360,24 +365,27 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/이재호.jpg" alt="이재호 장로" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/이재호.jpg" data-base="images/이재호" alt="이재호 장로" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">이재호</span>
+          <span class="role">장로 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/배호석.jpg" alt="배호석 장로" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/배호석.jpg" data-base="images/배호석" alt="배호석 장로" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">배호석</span>
+          <span class="role">장로 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/이신근.jpg" alt="이신근 장로" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/이신근.jpg" data-base="images/이신근" alt="이신근 장로" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">이신근</span>
+          <span class="role">장로 임직</span>
         </div>
       </div>
     </div>
@@ -387,24 +395,27 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/김세원.jpg" alt="김세원 안수집사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/김세원.jpg" data-base="images/김세원" alt="김세원 안수집사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">김세원</span>
+          <span class="role">안수집사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/구본섭.jpg" alt="구본섭 안수집사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/구본섭.jpg" data-base="images/구본섭" alt="구본섭 안수집사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">구본섭</span>
+          <span class="role">안수집사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/손택규.jpg" alt="손택규 안수집사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/손택규.jpg" data-base="images/손택규" alt="손택규 안수집사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">손택규</span>
+          <span class="role">안수집사 임직</span>
         </div>
       </div>
     </div>
@@ -414,59 +425,67 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="profiles">
         <div class="person">
           <div class="avatar">
-            <img src="images/도미영.jpg" alt="도미영 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/도미영.jpg" data-base="images/도미영" alt="도미영 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">도미영</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/이정순.jpg" alt="이정순 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/이정순.jpg" data-base="images/이정순" alt="이정순 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">이정순</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/황현정.jpg" alt="황현정 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/황현정.jpg" data-base="images/황현정" alt="황현정 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">황현정</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/금선경.jpg" alt="금선경 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/금선경.jpg" data-base="images/금선경" alt="금선경 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">금선경</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/김태인.jpg" alt="김태인 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/김태인.jpg" data-base="images/김태인" alt="김태인 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">김태인</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/유은혜.jpg" alt="유은혜 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/유은혜.jpg" data-base="images/유은혜" alt="유은혜 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">유은혜</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/강성화.jpg" alt="강성화 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/강성화.jpg" data-base="images/강성화" alt="강성화 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">강성화</span>
+          <span class="role">권사 임직</span>
         </div>
         <div class="person">
           <div class="avatar">
-            <img src="images/함상희.jpg" alt="함상희 권사" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <img src="images/함상희.jpg" data-base="images/함상희" alt="함상희 권사" onerror="handleImgError(this);">
             <span class="placeholder" style="display:none;">사진<br>준비중</span>
           </div>
           <span class="name">함상희</span>
+          <span class="role">권사 임직</span>
         </div>
       </div>
     </div>
@@ -483,14 +502,23 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
       <div class="prayer-tag">THANKSGIVING</div>
       <h3>은퇴하시는 분들을 위한 기도</h3>
       <p>교회의 터전 위에 눈물과 기도로 심으신 수고를 주님께서 친히 기억하시고, 은퇴 이후의 걸음마다 강건함과 평안, 기쁨이 충만하게 하옵소서.</p>
-      <div class="prayer-names">목사 안영호 · 장로 박수동 · 권사 손정희</div>
+      <div class="prayer-names">
+        <strong>목사 은퇴</strong> 안영호<br>
+        <strong>장로 은퇴</strong> 박수동<br>
+        <strong>권사 은퇴</strong> 손정희
+      </div>
     </div>
 
     <div class="prayer-card">
       <div class="prayer-tag">DEDICATION</div>
       <h3>위임·임직자들을 위한 기도</h3>
       <p>새롭게 직분을 맡은 종들이 겸손히 주님의 본을 따라 교회를 세우며, 맡겨진 자리에서 신실한 사랑으로 끝까지 충성하게 하옵소서.</p>
-      <div class="prayer-names">목사 위임 강승우 · 장로 임직 3인 · 안수집사 임직 3인 · 권사 임직 8인</div>
+      <div class="prayer-names">
+        <strong>목사 위임</strong> 강승우<br>
+        <strong>장로 임직</strong> 이재호 · 배호석 · 이신근<br>
+        <strong>안수집사 임직</strong> 김세원 · 구본섭 · 손택규<br>
+        <strong>권사 임직</strong> 도미영 · 이정순 · 황현정 · 금선경 · 김태인 · 유은혜 · 강성화 · 함상희
+      </div>
     </div>
   </div>
 </section>
@@ -507,6 +535,21 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
 <button type="button" class="to-top" id="toTopBtn" aria-label="맨 위로 이동">↑</button>
 
 <script>
+/* 이미지 .jpg 실패 시 .png 자동 시도 후 플레이스홀더 표시 */
+function handleImgError(img){
+  var base = img.getAttribute("data-base");
+  var triedPng = img.getAttribute("data-tried-png");
+  if(base && !triedPng){
+    img.setAttribute("data-tried-png", "1");
+    img.src = base + ".png";
+    return;
+  }
+  img.style.display = "none";
+  if(img.nextElementSibling){
+    img.nextElementSibling.style.display = "block";
+  }
+}
+
 (function(){
   /* 1. 실시간 카운트다운 및 D-day 뱃지 */
   var target = Date.UTC(2026, 11, 27, 7, 0, 0); // 2026-12-27 16:00 KST
@@ -548,7 +591,6 @@ h2{font-weight:400;font-size:calc(27px * var(--scale));color:var(--forest);margi
     for(var i = 0; i < 7; i++){
       html += '<div class="cal-dow">' + dows[i] + '</div>';
     }
-    // 2026년 12월 1일은 화요일(요일 인덱스 2), 총 31일
     var firstDay = new Date(2026, 11, 1).getDay();
     var totalDays = 31;
     var now = new Date();
